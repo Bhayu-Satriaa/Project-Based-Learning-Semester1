@@ -672,6 +672,25 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 - `test:` - Adding tests
 - `chore:` - Maintenance tasks
 
+<<<<<<< HEAD
+=======
+## 📝 To-Do List
+
+- [ ] Add loading animations
+- [ ] Implement form validation
+- [ ] Add dark mode toggle
+- [ ] Create admin dashboard
+- [ ] Integrate with backend API
+- [ ] Add multi-language support
+- [ ] Implement appointment confirmation emails
+- [ ] Add patient testimonials section
+- [ ] Create blog section for health articles
+
+## 🐛 Known Issues
+
+- Date input placeholder not showing in some browsers
+- Minor emoji rendering issues in certain browsers
+>>>>>>> origin/main
 
 ## 📜 License
 
@@ -705,3 +724,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </div>
 
 **⭐ Star this repository if you find it helpful!**
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
