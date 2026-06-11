@@ -34,6 +34,18 @@ if (!$doctorRow) {
 
 $doctor_id = $doctorRow['doctor_id'];
 
+// Cek double booking (legacy: tanpa time slot, periksa per tanggal)
+$checkQuery = "SELECT COUNT(*) as total FROM appointments 
+               WHERE doctor_id = '$doctor_id' 
+               AND appointment_date = '$date' 
+               AND status != 'canceled'";
+$checkResult = mysqli_query($conn, $checkQuery);
+$checkRow = mysqli_fetch_assoc($checkResult);
+if ($checkRow['total'] > 20) {
+    echo "<script>alert('Maaf, dokter sudah penuh di tanggal tersebut. Silakan pilih tanggal lain.'); window.location.href='contact.php';</script>";
+    exit;
+}
+
 // 3. Generate ticket number (reset per hari)
 //    Format: APT-YYYYMMDD-XXX  (contoh: APT-20260511-003)
 $today = date('Y-m-d');

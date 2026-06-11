@@ -1,46 +1,274 @@
+:root {
+  --rose: #8B4C5C;
+  --blush: #C98B94;
+  --deep: #5C2D3B;
+  --dark: #3D1F2A;
+  --sage: #5C7A6A;
+  --lav: #7B5EA7;
+  --bg: #FDFAF8;
+  --card-bg: #FFFFFF;
+  --border: #F0E0E4;
+  --muted: #8a6870;
+  --light-bg: #FFF8F9;
+  --blush-bg: #FCEEF2;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(139,76,92,0.10);
+}
+
+* { font-family: 'Poppins', sans-serif; }
+
+body {
+  background: var(--bg);
+}
+
+/* ===== NAVBAR ===== */
+.navbar.bg-light {
+  background: rgba(255,255,255,0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border) !important;
+}
+.navbar-brand {
+  color: var(--rose) !important;
+  font-weight: 600 !important;
+  font-size: 1.25rem;
+}
+.navbar-brand i {
+  color: var(--blush);
+}
+
+/* ===== SIDEBAR ===== */
 .sidebar {
   width: 250px;
   height: calc(100vh - 56px);
   position: fixed;
   left: 0;
-  top: 56px; 
-  padding: 20px;
-  background-color: #f8f9fa;
+  top: 56px;
+  padding: 20px 0;
+  background: #fff !important;
   transition: all 0.3s;
   z-index: 1000;
+  border-right: 1px solid var(--border);
 }
-
-.sidebar.collapsed {
-  width: 70px;
+.sidebar.collapsed { width: 70px; }
+.sidebar .sidebar-heading {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blush) !important;
+  letter-spacing: 0.5px;
+  padding: 0 20px 12px;
 }
-
-.sidebar-link {
-  padding: 10px 15px;
-  color: #333;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  margin-bottom: 5px;
-  border-radius: 5px;
+.sidebar .nav-link {
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  margin: 2px 8px;
+  transition: all 0.2s;
 }
-
-.sidebar-link:hover {
-  background-color: #e9ecef;
+.sidebar .nav-link:hover {
+  background: var(--blush-bg);
+  color: var(--rose);
 }
-
-.sidebar-link i {
+.sidebar .nav-link.active {
+  background: var(--blush-bg);
+  color: var(--rose);
+  font-weight: 600;
+}
+.sidebar .nav-link i {
   margin-right: 10px;
+  width: 18px;
+  text-align: center;
 }
 
+/* ===== CONTENT ===== */
 .content {
   margin-left: 250px;
   margin-top: 56px;
-  padding: 20px;
+  padding: 24px;
+  min-height: calc(100vh - 56px);
 }
 
-.navbar {
-  z-index: 1001; 
+/* ===== FILTER CARD ===== */
+.filter-card {
+  border-left: 5px solid var(--rose) !important;
+  border-radius: var(--radius);
+  background: #fff !important;
 }
+.filter-card .form-label {
+  color: var(--deep) !important;
+}
+.filter-card .form-control,
+.filter-card .form-select {
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  padding: 9px 14px;
+  transition: border-color 0.2s;
+  background: var(--bg);
+}
+.filter-card .form-control:focus,
+.filter-card .form-select:focus {
+  border-color: var(--blush);
+  box-shadow: 0 0 0 3px rgba(201,139,148,0.15);
+  background: #fff;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: var(--rose) !important;
+  border: none !important;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+  color: #fff !important;
+}
+.btn-primary:hover {
+  background: var(--deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139,76,92,0.3);
+}
+.btn-outline-danger {
+  border-radius: 12px;
+}
+.btn-secondary {
+  background: var(--blush-bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--rose) !important;
+  border-radius: 12px;
+}
+.btn-secondary:hover {
+  background: var(--blush) !important;
+  border-color: var(--blush) !important;
+  color: #fff !important;
+}
+.btn-info {
+  background: var(--blush) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 12px;
+}
+.btn-info:hover {
+  background: var(--rose) !important;
+  color: #fff !important;
+}
+
+/* ===== TICKET BADGE ===== */
+.ticket-badge {
+  font-family: monospace;
+  font-size: 0.8em;
+  background: var(--blush-bg);
+  color: var(--rose);
+  border-radius: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}
+
+/* ===== ROLE TAG ===== */
+.role-tag {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+  font-size: 0.85em;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.badge.bg-primary {
+  background: var(--rose) !important;
+}
+.badge.bg-success {
+  background: var(--sage) !important;
+}
+
+/* ===== CARD ===== */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-header {
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 20px;
+}
+.card-header.bg-primary {
+  background: var(--rose) !important;
+}
+
+/* ===== TABLE ===== */
+.table {
+  font-size: 13px;
+}
+.table thead.table-light th {
+  background: var(--blush-bg);
+  color: var(--deep);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: none;
+}
+.table tbody tr:hover {
+  background: var(--light-bg);
+}
+
+/* ===== PAGINATION ===== */
+.page-link {
+  color: var(--rose);
+  border: 1px solid var(--border);
+  border-radius: 8px !important;
+  margin: 0 2px;
+}
+.page-item.active .page-link {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+.page-link:hover {
+  color: var(--deep);
+  background: var(--blush-bg);
+  border-color: var(--blush);
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+  border: none;
+  border-radius: var(--radius);
+}
+.modal-header {
+  border-bottom: 1px solid var(--border);
+}
+.modal-header .modal-title {
+  color: var(--deep);
+  font-weight: 600;
+}
+.modal-footer {
+  border-top: 1px solid var(--border);
+}
+.modal .form-label {
+  color: var(--deep);
+}
+.modal .form-control,
+.modal .form-select {
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.modal .form-control:focus,
+.modal .form-select:focus {
+  border-color: var(--blush);
+  box-shadow: 0 0 0 3px rgba(201,139,148,0.15);
+}
+.modal .bg-light {
+  background: var(--blush-bg) !important;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .sidebar {
     width: 70px;

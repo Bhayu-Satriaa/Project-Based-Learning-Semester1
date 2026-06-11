@@ -1,5 +1,10 @@
 <?php
-include 'connection.php'; // Pastikan path file koneksi benar
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php?error=session');
+    exit;
+}
+include 'connection.php';
 
 // Cek apakah tombol "Simpan Perubahan" (name="update_data") sudah ditekan
 if (isset($_POST['update_data'])) {
@@ -30,7 +35,7 @@ if (isset($_POST['update_data'])) {
         // Jika berhasil, tampilkan alert dan redirect kembali ke Dashboard
         echo "<script>
                 alert('Data janji temu berhasil diperbarui!');
-                window.location.href = 'Dashboard.php'; 
+                window.location.href = 'dashboard.php'; 
               </script>";
     } else {
         // Jika gagal
@@ -38,6 +43,6 @@ if (isset($_POST['update_data'])) {
     }
 } else {
     // Jika ada orang coba akses file ini tanpa lewat form
-    header("Location: Dashboard.php");
+    header("Location: dashboard.php");
 }
 ?>

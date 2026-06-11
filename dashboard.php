@@ -146,27 +146,7 @@ if ($current_role === 'admin' && $current_doctor) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Dashboard-Style.css">
-    <style>
-        * { font-family: 'Poppins', sans-serif; }
-        .status-badge { font-size: 0.85em; padding: 5px 12px; border-radius: 20px; }
-        .filter-card  { background-color: #f8f9fa; border-left: 5px solid #0d6efd; }
-        .ticket-badge {
-            font-family: monospace;
-            font-size: 0.8em;
-            background: #f0f7ff;
-            color: #0055cc;
-            border-radius: 6px;
-            padding: 2px 8px;
-            border: 1px solid #cce0ff;
-        }
-        .role-tag {
-            font-size: 0.72rem;
-            padding: 3px 10px;
-            border-radius: 20px;
-        }
-        .sidebar { height: 100vh; position: fixed; top: 56px; width: 250px; padding-top: 20px; }
-    </style>
+    <link rel="stylesheet" href="dashboard.style.css">
 </head>
 <body>
     <!-- NAVBAR -->
@@ -205,18 +185,38 @@ if ($current_role === 'admin' && $current_doctor) {
             </div>
             <ul class="nav nav-pills flex-column mb-auto px-2">
                 <li class="nav-item">
-                    <a href="Dashboard.php" class="nav-link active">
+                    <a href="dashboard.php" class="nav-link active">
                         <i class="bi bi-speedometer2 me-2"></i> Dashboard
                     </a>
                 </li>
                 <?php if ($current_role === 'superadmin'): ?>
+                <li class="nav-item">
+                    <a href="admin/doctors.php" class="nav-link">
+                        <i class="bi bi-person-badge me-2"></i> Kelola Dokter
+                    </a>
+                </li>
                 <?php endif; ?>
+                <li class="nav-item">
+                    <a href="admin/patients.php" class="nav-link">
+                        <i class="bi bi-people me-2"></i> Kelola Pasien
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin/medical_records.php" class="nav-link">
+                        <i class="bi bi-journal-text me-2"></i> Rekam Medis
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin/statistics.php" class="nav-link">
+                        <i class="bi bi-graph-up me-2"></i> Statistik
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <div class="content" style="margin-left: 250px; margin-top: 56px; padding: 20px;">
+    <div class="content">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>

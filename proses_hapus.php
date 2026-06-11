@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php?error=session');
+    exit;
+}
 include 'connection.php';
 
 // Cek apakah ada parameter ID di URL
@@ -16,13 +21,13 @@ if (isset($_GET['id'])) {
     if (mysqli_query($conn, $query)) {
         echo "<script>
                 alert('Status janji temu berhasil diubah menjadi canceled.');
-                window.location.href = 'Dashboard.php';
+                window.location.href = 'dashboard.php';
               </script>";
     } else {
         echo "Gagal mengubah status data: " . mysqli_error($conn);
     }
 } else {
     // Jika tidak ada ID, kembalikan ke dashboard
-    header("Location: Dashboard.php");
+    header("Location: dashboard.php");
 }
 ?>

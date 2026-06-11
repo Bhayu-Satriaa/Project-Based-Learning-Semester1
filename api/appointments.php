@@ -48,6 +48,21 @@ if ($action === 'create') {
     }
 
     $service_safe = mysqli_real_escape_string($conn, $service);
+
+    // Cek double booking
+    $checkQuery = "SELECT COUNT(*) as total FROM appointments 
+                   WHERE doctor_id = '$doctor_id' 
+                   AND appointment_date = '$date' 
+                   AND appointment_time = '$time' 
+                   AND status != 'canceled'";
+    $checkResult = mysqli_query($conn, $checkQuery);
+    $checkRow = mysqli_fetch_assoc($checkResult);
+    if ($checkRow['total'] > 0) {
+        http_response_code(409);
+        echo json_encode(['error' => 'Dokter sudah memiliki janji di tanggal dan jam tersebut. Silakan pilih jadwal lain.']);
+        exit;
+    }
+
     $note_safe = mysqli_real_escape_string($conn, $note);
     $weeks_val = $weeks > 0 ? $weeks : 'NULL';
 
@@ -83,6 +98,32 @@ if ($action === 'update') {
     if (!$appt_id || !$date || !$time) {
         http_response_code(400);
         echo json_encode(['error' => 'Data tidak lengkap.']);
+        exit;
+    }
+
+    // Ambil doctor_id dari appointment yang akan diedit
+    $docQuery = "SELECT doctor_id FROM appointments WHERE appointment_id = '$appt_id' AND patient_id = '$patient_id'";
+    $docResult = mysqli_query($conn, $docQuery);
+    $docRow = mysqli_fetch_assoc($docResult);
+    if (!$docRow) {
+        http_response_code(404);
+        echo json_encode(['error' => 'Appointment tidak ditemukan.']);
+        exit;
+    }
+    $doctor_id = $docRow['doctor_id'];
+
+    // Cek double booking (kecuali appointment ini sendiri)
+    $checkQuery = "SELECT COUNT(*) as total FROM appointments 
+                   WHERE doctor_id = '$doctor_id' 
+                   AND appointment_date = '$date' 
+                   AND appointment_time = '$time' 
+                   AND status != 'canceled'
+                   AND appointment_id != '$appt_id'";
+    $checkResult = mysqli_query($conn, $checkQuery);
+    $checkRow = mysqli_fetch_assoc($checkResult);
+    if ($checkRow['total'] > 0) {
+        http_response_code(409);
+        echo json_encode(['error' => 'Jadwal tersebut sudah dibooking oleh pasien lain. Silakan pilih jadwal lain.']);
         exit;
     }
 

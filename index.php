@@ -23,6 +23,7 @@ $doctors_json = json_encode($doctors);
 
 <div class="profile-menu" id="profileMenu">
   <button class="pm-item" onclick="showPage('appointments')">📅 Janji Temu Saya</button>
+  <button class="pm-item" onclick="showPage('medical-records')">📋 Rekam Medis Saya</button>
   <div class="pm-divider"></div>
   <button class="pm-item danger" onclick="doLogout()">🚪 Keluar</button>
 </div>
@@ -422,6 +423,15 @@ $doctors_json = json_encode($doctors);
   </div>
 </div>
 
+<div id="page-medical-records" class="page">
+  <div class="section">
+    <div class="appts-header">
+      <h2>📋 Rekam Medis Saya</h2>
+    </div>
+    <div id="medicalRecordsList"></div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
@@ -495,6 +505,10 @@ function showPage(page) {
     if (!currentUser) { showPage('home'); openModal('loginModal'); return; }
     renderApptList();
   }
+  if (page === 'medical-records') {
+    if (!currentUser) { showPage('home'); openModal('loginModal'); return; }
+    renderMedicalRecords();
+  }
 }
 
 function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
@@ -520,7 +534,7 @@ function updateNavUI() {
   if (currentUser) {
     const initials = currentUser.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
     navRight.innerHTML = `<button class="user-chip" onclick="toggleProfileMenu()"><div class="user-avatar">${initials}</div><span>${currentUser.name.split(' ')[0]}</span><span style="font-size:10px;color:var(--muted)">▾</span></button>`;
-    mobileAuth.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" style="flex:1;border-radius:12px;justify-content:center" onclick="showPage('appointments');closeMobileNav()">📅 Janji Saya</button><button class="btn btn-outline btn-sm" style="flex:1;border-radius:12px;justify-content:center" onclick="doLogout()">Keluar</button></div>`;
+    mobileAuth.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" style="flex:1;border-radius:12px;justify-content:center" onclick="showPage('appointments');closeMobileNav()">📅 Janji Saya</button><button class="btn btn-ghost btn-sm" style="flex:1;border-radius:12px;justify-content:center" onclick="showPage('medical-records');closeMobileNav()">📋 Rekam Medis</button><button class="btn btn-outline btn-sm" style="flex:1;border-radius:12px;justify-content:center" onclick="doLogout()">Keluar</button></div>`;
   } else {
     navRight.innerHTML = `<button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Masuk</button><button class="btn btn-primary btn-sm" onclick="showPage('contact')">Buat Janji</button>`;
     mobileAuth.innerHTML = `<button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;border-radius:12px" onclick="openModal('loginModal');closeMobileNav()">Masuk / Daftar</button>`;
@@ -800,6 +814,36 @@ async function confirmDelete() {
     }
   } catch(e) {
     toast('Terjadi kesalahan.', 'error');
+  }
+}
+
+async function renderMedicalRecords() {
+  const el = document.getElementById('medicalRecordsList');
+  try {
+    const r = await fetch('api/medical_records.php');
+    const data = await r.json();
+    if (!data.success || !data.records.length) {
+      el.innerHTML = `<div class="empty-state"><div class="ei">📋</div><p>Belum ada rekam medis.</p></div>`;
+      return;
+    }
+    el.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px;">` + data.records.map(r => `
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:18px">📅</span>
+            <strong style="color:var(--deep)">${r.visit_date}</strong>
+            ${r.doctor_name ? `<span style="color:var(--muted);font-size:12px">· ${r.doctor_name}</span>` : ''}
+          </div>
+        </div>
+        ${r.complaint ? `<div style="margin-bottom:8px"><small style="color:var(--muted);font-weight:600">Keluhan</small><p style="margin:2px 0 0;font-size:13px;color:var(--deep)">${r.complaint}</p></div>` : ''}
+        ${r.diagnosis ? `<div style="margin-bottom:8px"><small style="color:var(--muted);font-weight:600">Diagnosa</small><p style="margin:2px 0 0;font-size:13px;color:var(--deep)">${r.diagnosis}</p></div>` : ''}
+        ${r.action_taken ? `<div style="margin-bottom:8px"><small style="color:var(--muted);font-weight:600">Tindakan</small><p style="margin:2px 0 0;font-size:13px;color:var(--deep)">${r.action_taken}</p></div>` : ''}
+        ${r.prescription ? `<div style="margin-bottom:8px"><small style="color:var(--muted);font-weight:600">Resep Obat</small><p style="margin:2px 0 0;font-size:13px;color:var(--deep)">${r.prescription}</p></div>` : ''}
+        ${r.notes ? `<div><small style="color:var(--muted);font-weight:600">Catatan Dokter</small><p style="margin:2px 0 0;font-size:13px;color:var(--deep)">${r.notes}</p></div>` : ''}
+      </div>
+    `).join('') + `</div>`;
+  } catch(e) {
+    el.innerHTML = `<div class="empty-state"><p>Gagal memuat rekam medis.</p></div>`;
   }
 }
 
